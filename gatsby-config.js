@@ -4,8 +4,11 @@
  * See: https://www.gatsbyjs.org/docs/gatsby-config/
  */
 
+const adapter = require("gatsby-adapter-netlify").default
+
 module.exports = {
   /* Your site config here */
+  adapter: adapter(),
   siteMetadata: require("./site-meta-data.json"),
   plugins: [
     {

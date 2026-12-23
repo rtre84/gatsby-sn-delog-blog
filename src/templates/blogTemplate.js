@@ -86,8 +86,20 @@ const Template = ({ data, pageContext }) => {
         </article>
 
         {(previous || next) && (
-          <nav className="blog-post-nav" aria-labelledby="more-posts-heading">
-            <h2 id="more-posts-heading">More blog posts &darr;</h2>
+          <nav
+            className="blog-post-nav"
+            aria-labelledby="more-posts-heading"
+            style={{
+              display: "grid",
+              gap: "16px",
+              marginTop: "80px",
+              paddingTop: "40px",
+              borderTop: "1px solid var(--card-bdr)",
+            }}
+          >
+            <h2 id="more-posts-heading" style={{ marginBottom: "8px" }}>
+              More blog posts &darr;
+            </h2>
             {previous && (
               <PostLink post={previous} />
             )}

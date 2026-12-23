@@ -85,14 +85,17 @@ const Template = ({ data, pageContext }) => {
           />
         </article>
 
-        <div className="blog-post-nav">
-          {previous && (
-            <PostLink post={previous} />
-          )}
-          {next && (
-            <PostLink post={next} />
-          )}
-        </div>
+        {(previous || next) && (
+          <nav className="blog-post-nav" aria-labelledby="more-posts-heading">
+            <h2 id="more-posts-heading">More blog posts &darr;</h2>
+            {previous && (
+              <PostLink post={previous} />
+            )}
+            {next && (
+              <PostLink post={next} />
+            )}
+          </nav>
+        )}
       </div>
     </Layout>
   )

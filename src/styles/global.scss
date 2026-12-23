@@ -247,6 +247,16 @@ a {
     text-decoration: none;
   }
 }
+.blog-post-nav {
+  display: grid;
+  grid-gap: 16px;
+  margin-top: 80px;
+  padding-top: 40px;
+  border-top: 1px solid var(--card-bdr);
+  > h2 {
+    margin-bottom: 8px;
+  }
+}
 .post-meta {
   font-size: 0.8rem;
   color: var(--text-secondary-color);

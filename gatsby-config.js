@@ -6,9 +6,17 @@
 
 const adapter = require("gatsby-adapter-netlify").default
 
+// Build from scratch on every deploy instead of restoring the adapter's build
+// cache. With a restored cache, Gatsby only re-renders a page's HTML when that
+// page's server-side code or data changes. Site CSS (global.scss, imported in
+// gatsby-browser.js) isn't part of that code, so a CSS-only change left
+// untouched pages, like the home page, with the old CSS inlined. Clicking from
+// one of them to a post then kept the old CSS for the whole visit.
+const netlifyAdapter = { ...adapter(), cache: undefined }
+
 module.exports = {
   /* Your site config here */
-  adapter: adapter(),
+  adapter: netlifyAdapter,
   siteMetadata: require("./site-meta-data.json"),
   plugins: [
     {

@@ -257,10 +257,6 @@ a {
     margin-bottom: 8px;
   }
 }
-/* TEMP probe: shows which stylesheet build is active */
-.site-footer::after {
-  content: " · css-probe-15c";
-}
 .post-meta {
   font-size: 0.8rem;
   color: var(--text-secondary-color);
